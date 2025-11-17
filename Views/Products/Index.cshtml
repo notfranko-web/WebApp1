@@ -1,0 +1,42 @@
+@model IEnumerable<WebApplication1.Models.Product>
+
+<h2>Products</h2>
+
+@if (!Model.Any())
+{
+    <p><strong>There are currently no products available!</strong></p>
+}
+else
+{
+    <table class="table table-bordered">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Code</th>
+            <th>Actions</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            var code = item.Name.Substring(0, 2).ToUpper() +
+                       item.Type.Substring(0, 3).ToUpper() +
+                       item.ID;
+
+            <tr>
+                <td>@item.ID</td>
+                <td>@item.Name</td>
+                <td>@item.Type</td>
+                <td>@item.Price</td>
+                <td>@item.Quantity</td>
+                
+            </tr>
+        }
+    </table>
+}
+
+<p>
+    @Html.ActionLink("Add Product", "Create", null, new { @class = "btn btn-primary" })
+</p>

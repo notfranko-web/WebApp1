@@ -1,0 +1,12 @@
+@model WebApplication1.Models.Product
+
+<h2>Delete Product</h2>
+
+<p>Are you sure you want to delete @Model.Name?</p>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Delete</button>
+    @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-secondary" })
+}
